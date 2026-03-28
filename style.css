@@ -1,0 +1,372 @@
+/* ============================================================
+   VARIÁVEIS DE TEMA (NOVO!)
+   Aqui ficam as "variáveis" — pense nelas como apelidos para cores.
+   Em vez de escrever #fff em 50 lugares, escrevemos var(--bg-primary).
+   Quando o tema muda, só alteramos as variáveis aqui, e TUDO muda junto!
+   ============================================================ */
+
+/* TEMA CLARO — ativo quando <html data-theme="light"> */
+[data-theme="light"] {
+  --bg-primary: #fafafa;       /* fundo da página */
+  --bg-card: #ffffff;          /* fundo dos cards (caixas brancas) */
+  --border-color: #dbdbdb;     /* cor das bordas */
+  --text-primary: #262626;     /* texto principal */
+  --text-secondary: #8e8e8e;   /* texto secundário (rodapé, etc.) */
+  --text-muted: #bbb;          /* texto apagado (o "Ou" do separador) */
+  --input-bg: #fafafa;         /* fundo dos inputs */
+  --btn-color: #b2dffc;        /* cor do botão Entrar */
+  --link-fb: #385185;          /* cor do link do Facebook */
+  --link-register: #4a95f6;    /* cor do link Cadastre-se */
+  --link-forgot: #373799;      /* cor do link Esqueceu a senha */
+  --logo-filter: none;         /* filtro da logo (sem filtro no claro) */
+  --toggle-bg: #262626;        /* fundo do botão de tema */
+  --toggle-text: #ffffff;      /* ícone do botão de tema */
+}
+
+/* TEMA ESCURO — ativo quando <html data-theme="dark"> */
+[data-theme="dark"] {
+  --bg-primary: #121212;
+  --bg-card: #1e1e1e;
+  --border-color: #363636;
+  --text-primary: #f1f1f1;
+  --text-secondary: #a8a8a8;
+  --text-muted: #666;
+  --input-bg: #2a2a2a;
+  --btn-color: #0095f6;
+  --link-fb: #7baef0;
+  --link-register: #4a95f6;
+  --link-forgot: #a0a8f0;
+  --logo-filter: invert(1);    /* inverte a logo pra ficar branca no escuro */
+  --toggle-bg: #f1f1f1;
+  --toggle-text: #121212;
+}
+
+/* ============================================================
+   GERAL
+   ============================================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Helvetica;
+  /* Transição suave ao trocar de tema (NOVO!) */
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  background-color: var(--bg-primary); /* usa a variável! */
+}
+
+/* ============================================================
+   BOTÃO DE TEMA (NOVO!)
+   ============================================================ */
+#theme-toggle {
+  position: fixed;      /* fica fixo na tela, não rola com a página */
+  top: 16px;
+  right: 16px;
+  z-index: 999;         /* fica na frente de tudo */
+  background-color: var(--toggle-bg);
+  color: var(--toggle-text);
+  border: none;
+  border-radius: 50%;   /* deixa redondo */
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1);   /* cresce um pouco ao passar o mouse */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   CONTAINERS
+   ============================================================ */
+#main-container {
+  display: flex;
+  margin-top: 30px;
+}
+
+#banner-container,
+#form-container {
+  flex: 1 1 0;
+  width: 50%;
+}
+
+#banner-container {
+  text-align: right;
+}
+
+#banner-container img {
+  width: 100%;
+  margin-right: 15px;
+  margin-top: 25px;
+  max-width: 380px;
+}
+
+#form-container {
+  text-align: center;
+}
+
+/* ============================================================
+   LOGIN FORM
+   ============================================================ */
+#form-box {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  width: 350px;
+  margin-top: 30px;
+}
+
+#logo-insta {
+  width: 175px;
+  height: 51px;
+  margin: 30px auto 12px;
+  filter: var(--logo-filter); /* inverte no tema escuro */
+  display: block;
+}
+
+#login-form {
+  margin-top: 20px;
+}
+
+#login-form input[type="text"],
+#login-form input[type="password"] {
+  display: block;
+  font-size: 12px;
+  padding: 12px 9px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  width: 268px;
+  margin: 5px auto;
+  color: var(--text-primary);
+}
+
+/* Quando o input está em foco (clicado) */
+#login-form input[type="text"]:focus,
+#login-form input[type="password"]:focus {
+  outline: none;
+  border-color: #a8a8a8;
+}
+
+#login-form input[type="submit"] {
+  display: block;
+  background-color: var(--btn-color);
+  color: #fff;
+  margin: 15px auto 10px;
+  border-radius: 5px;
+  height: 30px;
+  font-size: 13px;
+  padding: 0;
+  font-weight: bold;
+  width: 268px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+#login-form input[type="submit"]:hover {
+  opacity: 0.85;
+}
+
+/* ============================================================
+   MENSAGEM DE ERRO (NOVO!)
+   ============================================================ */
+.error-msg {
+  color: #ed4956;
+  font-size: 12px;
+  margin: 5px auto 0;
+  width: 268px;
+  text-align: center;
+  display: none; /* escondida por padrão — o JS vai mostrar quando precisar */
+}
+
+/* Quando o JS adiciona a classe "visible", ela aparece */
+.error-msg.visible {
+  display: block;
+}
+
+/* ============================================================
+   SEPARADOR
+   ============================================================ */
+.separator {
+  position: relative;
+}
+
+.line {
+  border-top: 1px solid var(--border-color);
+  width: 268px;
+  margin: 25px auto 35px;
+}
+
+.separator span {
+  position: absolute;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background-color: var(--bg-card);
+  top: -6px;
+  width: 50px;
+  margin-left: -25px;
+  font-size: 14px;
+}
+
+/* ============================================================
+   FACEBOOK LOGIN
+   ============================================================ */
+#facebook-login {
+  margin-bottom: 25px;
+}
+
+#facebook-login a {
+  text-decoration: none;
+  color: var(--link-fb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#facebook-login img {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+#facebook-login span {
+  font-weight: bold;
+  font-size: 13px;
+  margin-top: 1px;
+}
+
+/* ============================================================
+   FORGOT PASSWORD
+   ============================================================ */
+#forgot-pass {
+  margin-bottom: 20px;
+  font-size: 12px;
+}
+
+#forgot-pass a {
+  text-decoration: none;
+  color: var(--link-forgot);
+}
+
+/* ============================================================
+   REGISTER
+   ============================================================ */
+#register-container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  width: 350px;
+  margin-top: 10px;
+  padding: 25px;
+}
+
+#register-container p {
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+#register-container a {
+  color: var(--link-register);
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ============================================================
+   GET APP
+   ============================================================ */
+#get-app-container {
+  text-align: center;
+  width: 350px;
+}
+
+#get-app-container p {
+  margin: 20px 0;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+#get-app-container a {
+  text-decoration: none;
+}
+
+#get-app-container img {
+  width: 136px;
+  height: 40px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  text-align: left;
+  width: 1000px;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+footer #footer-links {
+  display: flex;
+  list-style: none;
+}
+
+#footer-links li {
+  margin-right: 10px;
+}
+
+#footer-links a,
+#copyright {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+#copyright {
+  margin-top: 10px;
+}
+
+/* ============================================================
+   MOBILE
+   ============================================================ */
+@media (max-width: 450px) {
+  body {
+    background-color: var(--bg-card);
+  }
+
+  #banner-container {
+    display: none;
+  }
+
+  #main-container,
+  #form-box {
+    margin-top: 0;
+  }
+
+  #form-container,
+  #form-box,
+  #register-container,
+  #get-app-container {
+    width: 100%;
+    border: none;
+  }
+
+  footer {
+    width: 90%;
+  }
+
+  #footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+}
